@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>باوکی یەحیا | حجامەی پیشەیی</title>
+  <meta name="description" content="سەنتەری کەڵەشاخی باوکی یەحیا - خزمەتگوزاری حجامە بە پاکوخاوێنی، ڕێنمایی و حجزکردن بە واتساپ." />
+
+  <meta property="og:title" content="باوکی یەحیا | حجامەی پیشەیی" />
+  <meta property="og:description" content="حجامەی پاک، ئارام و پیشەیی. حجزکردن بە واتساپ، شوێن لە Google Maps، و زانیاری تەواو." />
+  <meta property="og:image" content="logo.png" />
+  <meta property="og:type" content="website" />
+
+  <meta name="theme-color" content="#07100c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="باوکی یەحیا" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #07100c;
+      --card: rgba(255,255,255,0.075);
+      --card2: rgba(255,255,255,0.115);
+      --gold: #d6a83f;
+      --gold2: #ffe08a;
+      --green: #123d2b;
+      --text: #ffffff;
+      --muted: #c9d2cc;
+      --soft: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 25px 80px rgba(0,0,0,.35);
+      --radius: 26px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(214,168,63,.22), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(28,113,79,.26), transparent 35%),
+        linear-gradient(135deg, #030705, #08120e 45%, #0c1711);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at center, rgba(214,168,63,.18), transparent 35%),
+        #030705;
+      display: grid;
+      place-items: center;
+      transition: .5s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-card {
+      text-align: center;
+      animation: float 1.8s infinite ease-in-out;
+      padding: 20px;
+    }
+
+    .loader-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 2px solid rgba(214,168,63,.65);
+      background: linear-gradient(135deg, var(--gold), #fff0b7);
+      box-shadow: 0 0 45px rgba(214,168,63,.28);
+      display: grid;
+      place-items: center;
+      color: #07100c;
+      font-size: 42px;
+      font-weight: 1000;
+    }
+
+    .loader-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .loader-card h2 {
+      color: var(--gold2);
+      font-size: 24px;
+    }
+
+    .loader-card p {
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(3, 7, 5, .72);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: fit-content;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #fff0b7);
+      display: grid;
+      place-items: center;
+      color: #08120e;
+      font-weight: 900;
+      box-shadow: 0 0 30px rgba(214,168,63,.35);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.22);
+      flex: 0 0 auto;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .desktop-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .desktop-links a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .desktop-links a:hover {
+      color: white;
+      background: rgba(214,168,63,.13);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .lang-btn,
+    .small-btn {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      color: white;
+      padding: 10px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: .25s;
+      font-size: 13px;
+      min-height: 40px;
+    }
+
+    .lang-btn:hover,
+    .small-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(214,168,63,.16);
+      border-color: rgba(214,168,63,.45);
+    }
+
+    .hero {
+      padding: 74px 0 46px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(214,168,63,.13);
+      border: 1px solid rgba(214,168,63,.32);
+      color: var(--gold2);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 850;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .hero h2 {
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 span {
+      color: var(--gold2);
+      text-shadow: 0 0 30px rgba(214,168,63,.25);
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.9;
+      max-width: 660px;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 21px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .28s;
+      text-align: center;
+      line-height: 1.45;
+      min-height: 52px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #ffe69a);
+      color: #111;
+      box-shadow: 0 18px 45px rgba(214,168,63,.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      border-radius: 34px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.055)),
+        radial-gradient(circle at top, rgba(214,168,63,.22), transparent 38%);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doctor-card {
+      min-height: 490px;
+      border-radius: 28px;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.08), rgba(0,0,0,.82)),
+        url("photo1.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .profile-box {
+      width: 100%;
+      background: rgba(0,0,0,.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .profile-box h3 {
+      font-size: 26px;
+      color: var(--gold2);
+      margin-bottom: 6px;
+    }
+
+    .profile-box p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 14px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      color: var(--gold2);
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.8;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.16);
+      transition: .28s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto -30px -60px auto;
+      width: 150px;
+      height: 150px;
+      background: rgba(214,168,63,.12);
+      border-radius: 50%;
+      filter: blur(5px);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--card2);
+      border-color: rgba(214,168,63,.35);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: rgba(214,168,63,.16);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .premium-panel {
+      background:
+        linear-gradient(145deg, rgba(214,168,63,.13), rgba(255,255,255,.06)),
+        rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 34px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .premium-panel h2 {
+      font-size: 34px;
+      margin-bottom: 15px;
+      color: var(--gold2);
+      line-height: 1.25;
+    }
+
+    .premium-panel p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list div {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .profile-section {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .profile-photo {
+      border-radius: 34px;
+      min-height: 440px;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.03), rgba(0,0,0,.72)),
+        url("logo.png");
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .trust-badge {
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+      min-height: 118px;
+      display: grid;
+      place-items: center;
+    }
+
+    .trust-badge strong {
+      display: block;
+      color: var(--gold2);
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .timeline .card {
+      min-height: 230px;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), #ffe69a);
+      color: #111;
+      font-weight: 1000;
+      margin-bottom: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .gallery div {
+      height: 230px;
+      border-radius: 24px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255,255,255,.13);
+      overflow: hidden;
+      position: relative;
+      transition: .25s;
+    }
+
+    .gallery div:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: rgba(214,168,63,.45);
+    }
+
+    .gallery div::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.55), transparent);
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .hour-card {
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .hour-card strong {
+      display: block;
+      color: var(--gold2);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .hour-card span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .safety {
+      background:
+        radial-gradient(circle at top left, rgba(214,168,63,.14), transparent 35%),
+        rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .safety h2 {
+      color: var(--gold2);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .safety p {
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .safety-item {
+      background: rgba(0,0,0,.17);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--gold2);
+      line-height: 1.65;
+    }
+
+    details p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .review {
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 24px;
+      padding: 22px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .review strong {
+      display: block;
+      color: white;
+      margin-top: 14px;
+    }
+
+    .stars {
+      color: var(--gold2);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .social-video {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .social-big {
+      min-height: 250px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(145deg, rgba(214,168,63,.16), rgba(255,255,255,.06)),
+        rgba(255,255,255,.06);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      gap: 18px;
+    }
+
+    .social-big h3 {
+      font-size: 28px;
+      color: var(--gold2);
+    }
+
+    .social-big p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 12px 0;
+    }
+
+    .map-section {
+      padding-top: 30px;
+    }
+
+    .map-wrap {
+      background:
+        linear-gradient(145deg, rgba(214,168,63,.13), rgba(255,255,255,.055)),
+        rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 34px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 430px;
+      border: 0;
+      border-radius: 26px;
+      filter: grayscale(.15) contrast(1.05) brightness(.9);
+      position: relative;
+      z-index: 2;
+      display: block;
+    }
+
+    .map-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .map-info h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--gold2);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .map-info p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 650px;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 22px;
+      padding: 18px;
+      transition: .25s;
+      text-align: center;
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      background: rgba(214,168,63,.12);
+    }
+
+    .contact-card strong {
+      display: block;
+      color: var(--gold2);
+      margin-bottom: 7px;
+    }
+
+    .contact-card span {
+      color: var(--muted);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    form {
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 32px;
+      padding: 24px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      margin-bottom: 13px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(0,0,0,.26);
+      color: white;
+      padding: 14px 15px;
+      border-radius: 16px;
+      outline: none;
+      font-size: 16px;
+      min-height: 50px;
+    }
+
+    select option {
+      color: #111;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255,255,255,.55);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 35px 0 105px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .socials a {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 12px 15px;
+      border-radius: 999px;
+      font-weight: 850;
+      transition: .25s;
+    }
+
+    .socials a:hover {
+      background: rgba(214,168,63,.18);
+      transform: translateY(-2px);
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      left: 18px;
+      bottom: 92px;
+      z-index: 40;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #25d366;
+      color: white;
+      font-size: 30px;
+      box-shadow: 0 15px 45px rgba(37,211,102,.35);
+      animation: pulse 2s infinite;
+    }
+
+    .mobile-actions {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      width: min(520px, 94%);
+      background: rgba(3,7,5,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 10px;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.34);
+    }
+
+    .mobile-actions a {
+      display: grid;
+      place-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,.08);
+      border-radius: 17px;
+      padding: 10px 6px;
+      color: white;
+      font-size: 12px;
+      font-weight: 850;
+      min-height: 58px;
+    }
+
+    .mobile-actions b {
+      font-size: 18px;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,.38); }
+      70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    .medical-note {
+      font-size: 13px;
+      color: rgba(255,255,255,.62);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* ===== PERFECT PC + TABLET + PHONE RESPONSIVE DESIGN ===== */
+
+    @media (min-width: 1200px) {
+      .hero {
+        padding: 90px 0 60px;
+      }
+
+      .doctor-card {
+        min-height: 540px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .desktop-links {
+        display: none;
+      }
+
+      .container {
+        width: min(820px, calc(100% - 28px));
+      }
+
+      .hero-grid,
+      .split,
+      .booking,
+      .profile-section,
+      .social-video {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .timeline,
+      .reviews {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery,
+      .trust-grid,
+      .hours-grid,
+      .contact-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .doctor-card {
+        min-height: 460px;
+      }
+
+      .mobile-actions {
+        display: grid;
+      }
+
+      .floating-whatsapp {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+
+      .container {
+        width: calc(100% - 24px);
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .nav {
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand h1 {
+        font-size: 15px;
+      }
+
+      .brand p {
+        font-size: 11px;
+        max-width: 145px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-actions {
+        gap: 6px;
+        justify-content: flex-end;
+      }
+
+      .lang-btn {
+        padding: 8px 9px;
+        font-size: 12px;
+        min-height: 36px;
+      }
+
+      .small-btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 34px 0 26px;
+      }
+
+      .hero-grid {
+        gap: 22px;
+      }
+
+      .badge {
+        font-size: 13px;
+        padding: 8px 12px;
+        margin-bottom: 14px;
+      }
+
+      .hero h2 {
+        font-size: clamp(36px, 12vw, 48px);
+        letter-spacing: -1px;
+        line-height: 1.08;
+      }
+
+      .hero-text {
+        font-size: 15.5px;
+        line-height: 1.85;
+        margin-bottom: 20px;
+      }
+
+      .cta-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px 16px;
+        min-height: 52px;
+        font-size: 15px;
+        border-radius: 16px;
+      }
+
+      .hero-card {
+        border-radius: 28px;
+        padding: 14px;
+      }
+
+      .doctor-card {
+        min-height: 390px;
+        border-radius: 22px;
+        padding: 14px;
+      }
+
+      .profile-box {
+        border-radius: 20px;
+        padding: 15px;
+      }
+
+      .profile-box h3 {
+        font-size: 22px;
+      }
+
+      .profile-box p {
+        font-size: 14px;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .stat {
+        padding: 12px 8px;
+        border-radius: 15px;
+      }
+
+      .stat strong {
+        font-size: 20px;
+      }
+
+      .stat span {
+        font-size: 11px;
+      }
+
+      .trust-grid,
+      .gallery,
+      .hours-grid,
+      .contact-cards,
+      .safety-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-badge {
+        min-height: auto;
+        padding: 15px;
+      }
+
+      .premium-panel,
+      .safety,
+      form {
+        border-radius: 24px;
+        padding: 20px;
+      }
+
+      .premium-panel h2,
+      .safety h2 {
+        font-size: 27px;
+      }
+
+      .section-head {
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        font-size: 29px;
+      }
+
+      .section-head p {
+        font-size: 14.5px;
+      }
+
+      .card {
+        border-radius: 22px;
+        padding: 20px;
+      }
+
+      .card h3 {
+        font-size: 19px;
+      }
+
+      .card p,
+      .card li,
+      .list div,
+      .safety-item,
+      details p,
+      .review,
+      .premium-panel p {
+        font-size: 14.5px;
+      }
+
+      .profile-photo {
+        min-height: 310px;
+        border-radius: 24px;
+      }
+
+      .timeline .card {
+        min-height: auto;
+      }
+
+      .gallery div {
+        height: 255px;
+        border-radius: 22px;
+      }
+
+      .hour-card {
+        border-radius: 20px;
+        padding: 17px;
+      }
+
+      .social-big {
+        min-height: 220px;
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .social-big h3 {
+        font-size: 24px;
+      }
+
+      .map-info {
+        display: grid;
+        gap: 14px;
+      }
+
+      .map-wrap {
+        padding: 12px;
+        border-radius: 24px;
+      }
+
+      .map-frame {
+        height: 315px;
+        border-radius: 18px;
+      }
+
+      .contact-card {
+        min-height: 82px;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+        border-radius: 15px;
+      }
+
+      footer {
+        padding-bottom: calc(120px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 390px) {
+      .container {
+        width: calc(100% - 18px);
+      }
+
+      .brand p {
+        display: none;
+      }
+
+      .hero h2 {
+        font-size: 34px;
+      }
+
+      .hero-text {
+        font-size: 14.5px;
+      }
+
+      .doctor-card {
+        min-height: 355px;
+      }
+
+      .mobile-actions {
+        width: calc(100% - 14px);
+        border-radius: 20px;
+        padding: 8px;
+        gap: 6px;
+      }
+
+      .mobile-actions a {
+        font-size: 11px;
+        min-height: 54px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader" id="loader">
+    <div class="loader-card">
+      <div class="loader-logo">
+        <img src="logo.png" alt="باوکی یەحیا logo" onerror="this.style.display='none'; this.parentElement.innerHTML='ح';">
+      </div>
+      <h2 data-key="loaderTitle">باوکی یەحیا</h2>
+      <p data-key="loaderText">حجامەی پاک و پیشەیی</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="logo">
+          <img src="logo.png" alt="باوکی یەحیا logo" onerror="this.style.display='none'; this.parentElement.textContent='ح';">
+        </div>
+        <div>
+          <h1 data-key="brand">باوکی یەحیا</h1>
+          <p data-key="brandSub">حجامەی پیشەیی و پاک و متمانەپێکراو</p>
+        </div>
+      </a>
+
+      <nav class="desktop-links">
+        <a href="#services" data-key="navServices">خزمەتگوزاری</a>
+        <a href="#profile" data-key="navProfile">دەربارە</a>
+        <a href="#gallery" data-key="navGallery">وێنە</a>
+        <a href="#faq" data-key="navFaq">پرسیار</a>
+        <a href="#location" data-key="navLocation">شوێن</a>
+        <a href="#booking" data-key="navContact">پەیوەندی</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" onclick="setLang('ku')">کوردی</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ar')">AR</button>
+        <a class="small-btn" href="https://wa.me/9647518841868" target="_blank" data-key="bookNow">حجز بکە</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge" data-key="badge">✨ حجامەی پاک، ئارام و پیشەیی</div>
+
+          <h2 data-key="heroTitle">
+            چاکسازی جەستە بە <span>حجامەی متمانەپێکراو</span>
+          </h2>
+
+          <p class="hero-text" data-key="heroText">
+            لە باوکی یەحیا، خزمەتگوزاری حجامە بە شێوەیەکی پاک، ڕێکخراو و ئارام پێشکەش دەکرێت.
+            بۆ زانیاری زیاتر یان حجزکردن، ڕاستەوخۆ لە واتساپ پەیوەندی بکە.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://wa.me/9647518841868?text=سڵاو، دەمەوێت بۆ حجامە حجز بکەم" target="_blank" data-key="whatsappBtn">
+              واتساپ بکە بۆ حجز
+            </a>
+
+            <a class="btn btn-secondary" href="#services" data-key="servicesBtn">
+              بینینی خزمەتگوزارییەکان
+            </a>
+
+            <a class="btn btn-secondary" href="#location" data-key="locationBtn">
+              شوێنەکە ببینە
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="doctor-card">
+            <div class="profile-box">
+              <h3 data-key="profileName">Ahmad Grawy</h3>
+
+              <p data-key="profileText">
+                خاوەنی خزمەتگوزاری حجامە، بە گرنگیدان بە پاکوخاوێنی، ڕێنمایی و ئارامی کەسەکە.
+              </p>
+
+              <div class="stats">
+                <div class="stat">
+                  <strong id="totalFollowers">1.3K+</strong>
+                  <span data-key="statFollowers">فۆڵۆوەر</span>
+                </div>
+
+                <div class="stat">
+                  <strong id="totalPosts">442+</strong>
+                  <span data-key="statPosts">پۆست</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-badge">
+            <strong>🧼</strong>
+            <span data-key="trust1">پاکوخاوێنی</span>
+          </div>
+          <div class="trust-badge">
+            <strong>💬</strong>
+            <span data-key="trust2">حجز بە واتساپ</span>
+          </div>
+          <div class="trust-badge">
+            <strong>📍</strong>
+            <span data-key="trust3">شوێنی دیاریکراو</span>
+          </div>
+          <div class="trust-badge">
+            <strong>🌿</strong>
+            <span data-key="trust4">ڕێنمایی پێش و دوای حجامە</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="servicesTitle">خزمەتگوزارییەکان</h2>
+            <p data-key="servicesDesc">
+              خزمەتگوزارییەکان بە شێوازێکی پاک، ڕێکخراو و گونجاو بۆ کەسی پێویست.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="icon">🩺</div>
+            <h3 data-key="s1Title">حجامەی گشتی</h3>
+            <p data-key="s1Text">حجامە بۆ ئارامبوون و ڕێکخستنی هەست و جەستە، بە پاکوخاوێنی و ڕێنمایی پێشتر.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">🌿</div>
+            <h3 data-key="s2Title">ڕاوێژ پێش حجامە</h3>
+            <p data-key="s2Text">پێش حجامە، دەتوانیت پرسیارەکانت بکەیت و بزانیت کام شێواز بۆ تۆ گونجاوە.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">✨</div>
+            <h3 data-key="s3Title">شوێنی پاک و ئارام</h3>
+            <p data-key="s3Text">گرنگیدان بە ئامێری پاک، شوێنی ڕێکخراو، و هەستێکی ئارام بۆ هەر سەردانێک.</p>
+          </div>
+        </div>
+
+        <p class="medical-note" data-key="note">
+          تێبینی: ئەم ماڵپەڕە زانیاری گشتییە. ئەگەر نەخۆشی تایبەتت هەیە، دڵنیابە لە پزیشک پرسیار بکەیت پێش حجامە.
+        </p>
+      </div>
+    </section>
+
+    <section id="profile">
+      <div class="container profile-section">
+        <div class="profile-photo"></div>
+
+        <div class="premium-panel">
+          <h2 data-key="practitionerTitle">دەربارەی Ahmad Grawy</h2>
+          <p data-key="practitionerText">
+            Ahmad Grawy خزمەتگوزاری حجامە پێشکەش دەکات بە گرنگیدان بە پاکوخاوێنی، ڕێنمایی، ئارامی و متمانەی سەردانکەر. ئامانج ئەوەیە هەر کەسێک پێش حجامە تێبگات چی بۆی گونجاوە و دوای حجامەش ڕێنمایی پێویست وەربگرێت.
+          </p>
+
+          <div class="list">
+            <div data-key="profilePoint1">✅ مامەڵەی ئارام و ڕێزلێنان بۆ هەر سەردانکەرێک.</div>
+            <div data-key="profilePoint2">✅ گرنگیدان بە پاکوخاوێنی و ئامادەکردنی شوێن.</div>
+            <div data-key="profilePoint3">✅ پەیوەندی ڕاستەوخۆ بە واتساپ بۆ حجز و پرسیار.</div>
+            <div data-key="profilePoint4">✅ شوێنی ئاسان بۆ دۆزینەوە لە Google Maps.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="processTitle">پێش، لەکاتی، دوای حجامە</h2>
+            <p data-key="processDesc">سێ هەنگاوی سادە بۆ ئەوەی سەردانەکەت ڕێکخراو، ئارام و ڕوون بێت.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="card">
+            <div class="step-number">1</div>
+            <h3 data-key="step1Title">پێش حجامە</h3>
+            <p data-key="step1Text">حجز بکە، پرسیارەکانت بکە، و ئەگەر دەرمان یان نەخۆشی تایبەتت هەیە پێشتر باسی بکە.</p>
+          </div>
+
+          <div class="card">
+            <div class="step-number">2</div>
+            <h3 data-key="step2Title">لەکاتی حجامە</h3>
+            <p data-key="step2Text">شوێن و ئامێر بە پاکوخاوێنی ئامادە دەکرێن، و هەوڵ دەدرێت ئەزموونەکە ئارام بێت.</p>
+          </div>
+
+          <div class="card">
+            <div class="step-number">3</div>
+            <h3 data-key="step3Title">دوای حجامە</h3>
+            <p data-key="step3Text">ڕێنماییەکانی دوای حجامە وەربگرە و ئەگەر پرسیارت هەبوو ڕاستەوخۆ لە واتساپ پەیوەندی بکە.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="hoursTitle">کاتی کارکردن</h2>
+            <p data-key="hoursDesc">باشترە پێش سەردان لە واتساپ کات وەربگریت.</p>
+          </div>
+        </div>
+
+        <div class="hours-grid">
+          <div class="hour-card">
+            <strong data-key="hours1Title">شەممە - پێنجشەممە</strong>
+            <span data-key="hours1Text">10:00 بەیانی - 9:00 ئێوارە</span>
+          </div>
+          <div class="hour-card">
+            <strong data-key="hours2Title">هەینی</strong>
+            <span data-key="hours2Text">بەپێی حجز / پەیوەندی پێشتر</span>
+          </div>
+          <div class="hour-card">
+            <strong data-key="hours3Title">حجزکردن</strong>
+            <span data-key="hours3Text">لە ڕێگەی واتساپ زووترین و ئاسانترینە.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prepare">
+      <div class="container split">
+        <div class="premium-panel">
+          <h2 data-key="prepareTitle">چۆن خۆت ئامادە بکەیت؟</h2>
+          <p data-key="prepareText">ئەم ڕێنماییانە گشتیین، بۆ ئەوەی سەردانەکەت باشتر و ڕێکخراوتر بێت.</p>
+
+          <div class="list">
+            <div data-key="prep1">✅ خواردنی قورس زۆر نزیک بە کاتی حجامە نەخۆیت.</div>
+            <div data-key="prep2">✅ ئاو بخۆ و جەستەت وشک مەکە.</div>
+            <div data-key="prep3">✅ ئەگەر دەرمان بەکاردەهێنیت، پێشتر باسی بکە.</div>
+            <div data-key="prep4">✅ ئەگەر هەست بە ناخۆشی دەکەیت، پێش حجز پرسیار بکە.</div>
+          </div>
+        </div>
+
+        <div class="premium-panel">
+          <h2 data-key="priceTitle">نرخ و حجز</h2>
+          <p data-key="priceText">نرخ بەپێی حالەت و جۆری خزمەتگوزاری دەگۆڕێت. باشترین ڕێگا ئەوەیە لە واتساپ پرسیار بکەیت.</p>
+
+          <div class="list">
+            <div data-key="price1">💬 نرخ: بەپێی حالەتەکە / پرسیار بکە لە واتساپ</div>
+            <div data-key="price2">📅 حجز: بە ژمارەی واتساپ</div>
+            <div data-key="price3">📍 شوێن: سەنتەری کەڵەشاخی باوکی یەحیا</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="container">
+        <div class="safety">
+          <h2 data-key="safetyTitle">کێ پێویستە پێش حجامە پرسیار بکات؟</h2>
+          <p data-key="safetyText">
+            ئەگەر بارودۆخی تەندروستی تایبەتت هەیە، باشترە پێش حجامە پرسیار بکەیت یان لە پزیشک ڕاوێژ وەربگریت.
+          </p>
+
+          <div class="safety-grid">
+            <div class="safety-item" data-key="safe1">⚕️ ئەگەر دەرمانی شلکەری خوێن بەکاردەهێنیت.</div>
+            <div class="safety-item" data-key="safe2">⚕️ ئەگەر کێشەی فشاری خوێن یان نەخۆشی درێژخایەنت هەیە.</div>
+            <div class="safety-item" data-key="safe3">⚕️ ئەگەر دووگیانیت یان بارودۆخی تەندروستی تایبەتت هەیە.</div>
+            <div class="safety-item" data-key="safe4">⚕️ ئەگەر پێشتر کێشەت هەبووە لەگەڵ حجامە یان خوێنبەردان.</div>
+          </div>
+
+          <p class="medical-note" data-key="safetyNote">
+            ئەم بەشە جێگای ڕاوێژی پزیشکی ناگرێتەوە، تەنها بۆ ئاگاداریی گشتییە.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="galleryTitle">وێنە و فضا</h2>
+            <p data-key="galleryDesc">
+              ئەم وێنانە لە فۆڵدەری ماڵپەڕەکەت دەگۆڕدرێن: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div style="background-image:url('photo1.jpg')"></div>
+          <div style="background-image:url('photo2.jpg')"></div>
+          <div style="background-image:url('photo3.jpg')"></div>
+          <div style="background-image:url('photo4.jpg')"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="socialTitle">بینینی ڤیدیۆکان</h2>
+            <p data-key="socialDesc">دەتوانیت دوایین ڤیدیۆ و پۆستەکان لە TikTok و Instagram ببینیت.</p>
+          </div>
+        </div>
+
+        <div class="social-video">
+          <div class="social-big">
+            <div>
+              <h3>TikTok</h3>
+              <p data-key="tiktokText">بینینی ڤیدیۆکان و زانیارییەکان لە پەیجی TikTok.</p>
+            </div>
+            <a class="btn btn-primary" href="https://www.tiktok.com/@ahmadgrway?_r=1&_t=ZS-965IxKZ0Mkb" target="_blank" data-key="openTikTok">کردنەوەی TikTok</a>
+          </div>
+
+          <div class="social-big">
+            <div>
+              <h3>Instagram</h3>
+              <p data-key="instagramText">بینینی پۆست، ڤیدیۆ و نوێکارییەکان لە Instagram.</p>
+            </div>
+            <a class="btn btn-primary" href="https://www.instagram.com/ahmad_graway?igsh=OHUzd2ZlMXp2bDE0" target="_blank" data-key="openInstagram">کردنەوەی Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="reviewsTitle">هەڵسەنگاندن و متمانە</h2>
+            <p data-key="reviewsDesc">دەتوانیت ئەم بەشە دواتر بە ڕای ڕاستەقینەی کڕیارەکان بگۆڕیت.</p>
+          </div>
+        </div>
+
+        <div class="reviews">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p data-key="review1">شوێنێکی پاک و مامەڵەیەکی زۆر باش. حجزکردنیش بە واتساپ ئاسانە.</p>
+            <strong data-key="reviewName1">سەردانکەر</strong>
+          </div>
+
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p data-key="review2">ڕێنمایی پێش و دوای حجامە زۆر ڕوون بوو، شوێنەکەش ئاسان دۆزرایەوە.</p>
+            <strong data-key="reviewName2">سەردانکەر</strong>
+          </div>
+
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p data-key="review3">ئەزموونێکی ئارام و ڕێکخراو. بە دڵنیایی پێشنیار دەکەم.</p>
+            <strong data-key="reviewName3">سەردانکەر</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-key="faqTitle">پرسیارە باوەکان</h2>
+            <p data-key="faqDesc">وەڵامی ئەو پرسیارانەی زۆربەی خەڵک پێش حجامە دەیانکەن.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary data-key="faq1Q">ئایا پێویستە پێشتر حجز بکەم؟</summary>
+            <p data-key="faq1A">بەڵێ، باشترە لە واتساپ پێشتر کات وەربگریت بۆ ئەوەی چاوەڕوانی زۆر نەبێت.</p>
+          </details>
+
+          <details>
+            <summary data-key="faq2Q">حجامە چەند کاتێک دەخایەنێت؟</summary>
+            <p data-key="faq2A">کاتەکە بە جۆری خزمەتگوزاری و حالەتی کەسەکە دەگۆڕێت، بۆ زانیاری باشتر لە واتساپ پرسیار بکە.</p>
+          </details>
+
+          <details>
+            <summary data-key="faq3Q">ئایا هەموو کەس دەتوانێت حجامە بکات؟</summary>
+            <p data-key="faq3A">هەندێک کەس پێویستیان بە ڕاوێژ هەیە، بەتایبەتی ئەوانەی نەخۆشی تایبەت یان دەرمانی تایبەت بەکاردەهێنن.</p>
+          </details>
+
+          <details>
+            <summary data-key="faq4Q">دوای حجامە چی بکەم؟</summary>
+            <p data-key="faq4A">ڕێنمایی دوای حجامە وەربگرە، ئارام بە، و ئەگەر پرسیارت هەبوو لە واتساپ پەیوەندی بکە.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section" id="location">
+      <div class="container">
+        <div class="map-info">
+          <div>
+            <h2 data-key="locationTitle">شوێنەکەمان</h2>
+            <p data-key="locationText">
+              سەنتەری کەڵەشاخی باوکی یەحیا — دەتوانیت ڕاستەوخۆ لە نەخشەدا شوێنەکە ببینیت و ڕێگا بدۆزیتەوە.
+            </p>
+          </div>
+
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/place/%D8%B3%DB%95%D9%86%D8%AA%DB%95%D8%B1%DB%8C+%DA%A9%DB%95%DA%B5%DB%95%D8%B4%D8%A7%D8%AE%DB%8C+%D8%A8%D8%A7%D9%88%DA%A9%DB%8C+%D9%8A%D8%AD%D9%8A%D8%A7+brand%E2%80%AD/@36.1844989,44.0322407,20z/data=!4m6!3m5!1s0x4007230067cb5fa5:0x5c45e6c2643f70b0!8m2!3d36.1846158!4d44.0322432!16s%2Fg%2F11mdnl864d?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            data-key="openMapBtn"
+          >
+            کردنەوەی Google Maps
+          </a>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            class="map-frame"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=36.1846158,44.0322432&z=18&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="contact-cards">
+          <a class="contact-card" href="tel:07518841868">
+            <strong data-key="callCard">پەیوەندی</strong>
+            <span>07518841868</span>
+          </a>
+
+          <a class="contact-card" href="https://wa.me/9647518841868" target="_blank">
+            <strong>WhatsApp</strong>
+            <span>9647518841868</span>
+          </a>
+
+          <a class="contact-card" href="https://www.instagram.com/ahmad_graway?igsh=OHUzd2ZlMXp2bDE0" target="_blank">
+            <strong>Instagram</strong>
+            <span>@ahmad_graway</span>
+          </a>
+
+          <a class="contact-card" href="https://www.tiktok.com/@ahmadgrway?_r=1&_t=ZS-965IxKZ0Mkb" target="_blank">
+            <strong>TikTok</strong>
+            <span>@ahmadgrway</span>
+          </a>
+        </div>
+
+        <div class="booking">
+          <div class="premium-panel">
+            <h2 data-key="contactTitle">حجز و پەیوەندی</h2>
+
+            <p data-key="contactText">
+              بۆ حجزکردن یان پرسیار، ژمارەی واتساپ بەکاربهێنە. دەتوانیت ڕاستەوخۆ لە نەخشەش ڕێگا بدۆزیتەوە.
+            </p>
+
+            <div class="list">
+              <div>📞 07518841868</div>
+              <div>💬 WhatsApp: 9647518841868</div>
+              <div>📸 Instagram: @ahmad_graway</div>
+              <div>🎵 TikTok: @ahmadgrway</div>
+              <div>📍 Google Maps: سەنتەری کەڵەشاخی باوکی یەحیا</div>
+            </div>
+          </div>
+
+          <form onsubmit="sendBooking(event)">
+            <input id="name" type="text" data-placeholder="name" placeholder="ناوت" required />
+            <input id="phone" type="tel" data-placeholder="phone" placeholder="ژمارەی مۆبایل" required />
+
+            <select id="service">
+              <option data-key="option1">حجامەی گشتی</option>
+              <option data-key="option2">ڕاوێژ پێش حجامە</option>
+              <option data-key="option3">پرسیار و زانیاری</option>
+            </select>
+
+            <input id="date" type="date" />
+            <input id="time" type="time" />
+
+            <textarea id="message" data-placeholder="message" placeholder="نامە / کاتی گونجاوت"></textarea>
+
+            <button class="btn btn-primary" style="width:100%;" type="submit" data-key="sendBtn">
+              ناردن بۆ واتساپ
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong data-key="footerTitle">باوکی یەحیا | حجامە</strong>
+      <p data-key="footerText">ماڵپەڕێکی پیشەیی بۆ حجز، پەیوەندی و ناساندنی خزمەتگوزاری حجامە.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-actions">
+    <a href="tel:07518841868"><b>📞</b><span data-key="mobileCall">Call</span></a>
+    <a href="https://wa.me/9647518841868" target="_blank"><b>💬</b><span>WhatsApp</span></a>
+    <a href="#location"><b>📍</b><span data-key="mobileMap">Map</span></a>
+    <a href="https://www.instagram.com/ahmad_graway?igsh=OHUzd2ZlMXp2bDE0" target="_blank"><b>📸</b><span>Instagram</span></a>
+  </div>
+
+  <script>
+    const socialStats = {
+      instagramPosts: 1500,
+      instagramFollowers: 37000,
+      tiktokPosts: 0,
+      tiktokFollowers: 0
+    };
+
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(".0", "") + "M+";
+      if (num >= 1000) return (num / 1000).toFixed(1).replace(".0", "") + "K+";
+      return num + "+";
+    }
+
+    function updateSocialStats() {
+      const totalPosts = socialStats.instagramPosts + socialStats.tiktokPosts;
+      const totalFollowers = socialStats.instagramFollowers + socialStats.tiktokFollowers;
+      document.getElementById("totalPosts").textContent = formatNumber(totalPosts);
+      document.getElementById("totalFollowers").textContent = formatNumber(totalFollowers);
+    }
+
+    const content = {
+      ku: {
+        loaderTitle: "باوکی یەحیا",
+        loaderText: "حجامەی پاک و پیشەیی",
+        brand: "باوکی یەحیا",
+        brandSub: "حجامەی پیشەیی و پاک و متمانەپێکراو",
+        navServices: "خزمەتگوزاری",
+        navProfile: "دەربارە",
+        navGallery: "وێنە",
+        navFaq: "پرسیار",
+        navLocation: "شوێن",
+        navContact: "پەیوەندی",
+        bookNow: "حجز بکە",
+        badge: "✨ حجامەی پاک، ئارام و پیشەیی",
+        heroTitle: "چاکسازی جەستە بە <span>حجامەی متمانەپێکراو</span>",
+        heroText: "لە باوکی یەحیا، خزمەتگوزاری حجامە بە شێوەیەکی پاک، ڕێکخراو و ئارام پێشکەش دەکرێت. بۆ زانیاری زیاتر یان حجزکردن، ڕاستەوخۆ لە واتساپ پەیوەندی بکە.",
+        whatsappBtn: "واتساپ بکە بۆ حجز",
+        servicesBtn: "بینینی خزمەتگوزارییەکان",
+        locationBtn: "شوێنەکە ببینە",
+        profileName: "Ahmad Grawy",
+        profileText: "خاوەنی خزمەتگوزاری حجامە، بە گرنگیدان بە پاکوخاوێنی، ڕێنمایی و ئارامی کەسەکە.",
+        statPosts: "پۆست",
+        statFollowers: "فۆڵۆوەر",
+        trust1: "پاکوخاوێنی",
+        trust2: "حجز بە واتساپ",
+        trust3: "شوێنی دیاریکراو",
+        trust4: "ڕێنمایی پێش و دوای حجامە",
+        servicesTitle: "خزمەتگوزارییەکان",
+        servicesDesc: "خزمەتگوزارییەکان بە شێوازێکی پاک، ڕێکخراو و گونجاو بۆ کەسی پێویست.",
+        s1Title: "حجامەی گشتی",
+        s1Text: "حجامە بۆ ئارامبوون و ڕێکخستنی هەست و جەستە، بە پاکوخاوێنی و ڕێنمایی پێشتر.",
+        s2Title: "ڕاوێژ پێش حجامە",
+        s2Text: "پێش حجامە، دەتوانیت پرسیارەکانت بکەیت و بزانیت کام شێواز بۆ تۆ گونجاوە.",
+        s3Title: "شوێنی پاک و ئارام",
+        s3Text: "گرنگیدان بە ئامێری پاک، شوێنی ڕێکخراو، و هەستێکی ئارام بۆ هەر سەردانێک.",
+        note: "تێبینی: ئەم ماڵپەڕە زانیاری گشتییە. ئەگەر نەخۆشی تایبەتت هەیە، دڵنیابە لە پزیشک پرسیار بکەیت پێش حجامە.",
+        practitionerTitle: "دەربارەی Ahmad Grawy",
+        practitionerText: "Ahmad Grawy خزمەتگوزاری حجامە پێشکەش دەکات بە گرنگیدان بە پاکوخاوێنی، ڕێنمایی، ئارامی و متمانەی سەردانکەر. ئامانج ئەوەیە هەر کەسێک پێش حجامە تێبگات چی بۆی گونجاوە و دوای حجامەش ڕێنمایی پێویست وەربگرێت.",
+        profilePoint1: "✅ مامەڵەی ئارام و ڕێزلێنان بۆ هەر سەردانکەرێک.",
+        profilePoint2: "✅ گرنگیدان بە پاکوخاوێنی و ئامادەکردنی شوێن.",
+        profilePoint3: "✅ پەیوەندی ڕاستەوخۆ بە واتساپ بۆ حجز و پرسیار.",
+        profilePoint4: "✅ شوێنی ئاسان بۆ دۆزینەوە لە Google Maps.",
+        processTitle: "پێش، لەکاتی، دوای حجامە",
+        processDesc: "سێ هەنگاوی سادە بۆ ئەوەی سەردانەکەت ڕێکخراو، ئارام و ڕوون بێت.",
+        step1Title: "پێش حجامە",
+        step1Text: "حجز بکە، پرسیارەکانت بکە، و ئەگەر دەرمان یان نەخۆشی تایبەتت هەیە پێشتر باسی بکە.",
+        step2Title: "لەکاتی حجامە",
+        step2Text: "شوێن و ئامێر بە پاکوخاوێنی ئامادە دەکرێن، و هەوڵ دەدرێت ئەزموونەکە ئارام بێت.",
+        step3Title: "دوای حجامە",
+        step3Text: "ڕێنماییەکانی دوای حجامە وەربگرە و ئەگەر پرسیارت هەبوو ڕاستەوخۆ لە واتساپ پەیوەندی بکە.",
+        hoursTitle: "کاتی کارکردن",
+        hoursDesc: "باشترە پێش سەردان لە واتساپ کات وەربگریت.",
+        hours1Title: "شەممە - پێنجشەممە",
+        hours1Text: "10:00 بەیانی - 9:00 ئێوارە",
+        hours2Title: "هەینی",
+        hours2Text: "بەپێی حجز / پەیوەندی پێشتر",
+        hours3Title: "حجزکردن",
+        hours3Text: "لە ڕێگەی واتساپ زووترین و ئاسانترینە.",
+        prepareTitle: "چۆن خۆت ئامادە بکەیت؟",
+        prepareText: "ئەم ڕێنماییانە گشتیین، بۆ ئەوەی سەردانەکەت باشتر و ڕێکخراوتر بێت.",
+        prep1: "✅ خواردنی قورس زۆر نزیک بە کاتی حجامە نەخۆیت.",
+        prep2: "✅ ئاو بخۆ و جەستەت وشک مەکە.",
+        prep3: "✅ ئەگەر دەرمان بەکاردەهێنیت، پێشتر باسی بکە.",
+        prep4: "✅ ئەگەر هەست بە ناخۆشی دەکەیت، پێش حجز پرسیار بکە.",
+        priceTitle: "نرخ و حجز",
+        priceText: "نرخ بەپێی حالەت و جۆری خزمەتگوزاری دەگۆڕێت. باشترین ڕێگا ئەوەیە لە واتساپ پرسیار بکەیت.",
+        price1: "💬 نرخ: بەپێی حالەتەکە / پرسیار بکە لە واتساپ",
+        price2: "📅 حجز: بە ژمارەی واتساپ",
+        price3: "📍 شوێن: سەنتەری کەڵەشاخی باوکی یەحیا",
+        safetyTitle: "کێ پێویستە پێش حجامە پرسیار بکات؟",
+        safetyText: "ئەگەر بارودۆخی تەندروستی تایبەتت هەیە، باشترە پێش حجامە پرسیار بکەیت یان لە پزیشک ڕاوێژ وەربگریت.",
+        safe1: "⚕️ ئەگەر دەرمانی شلکەری خوێن بەکاردەهێنیت.",
+        safe2: "⚕️ ئەگەر کێشەی فشاری خوێن یان نەخۆشی درێژخایەنت هەیە.",
+        safe3: "⚕️ ئەگەر دووگیانیت یان بارودۆخی تەندروستی تایبەتت هەیە.",
+        safe4: "⚕️ ئەگەر پێشتر کێشەت هەبووە لەگەڵ حجامە یان خوێنبەردان.",
+        safetyNote: "ئەم بەشە جێگای ڕاوێژی پزیشکی ناگرێتەوە، تەنها بۆ ئاگاداریی گشتییە.",
+        galleryTitle: "وێنە و فضا",
+        galleryDesc: "ئەم وێنانە لە فۆڵدەری ماڵپەڕەکەت دەگۆڕدرێن: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg",
+        socialTitle: "بینینی ڤیدیۆکان",
+        socialDesc: "دەتوانیت دوایین ڤیدیۆ و پۆستەکان لە TikTok و Instagram ببینیت.",
+        tiktokText: "بینینی ڤیدیۆکان و زانیارییەکان لە پەیجی TikTok.",
+        instagramText: "بینینی پۆست، ڤیدیۆ و نوێکارییەکان لە Instagram.",
+        openTikTok: "کردنەوەی TikTok",
+        openInstagram: "کردنەوەی Instagram",
+        reviewsTitle: "هەڵسەنگاندن و متمانە",
+        reviewsDesc: "دەتوانیت ئەم بەشە دواتر بە ڕای ڕاستەقینەی کڕیارەکان بگۆڕیت.",
+        review1: "شوێنێکی پاک و مامەڵەیەکی زۆر باش. حجزکردنیش بە واتساپ ئاسانە.",
+        review2: "ڕێنمایی پێش و دوای حجامە زۆر ڕوون بوو، شوێنەکەش ئاسان دۆزرایەوە.",
+        review3: "ئەزموونێکی ئارام و ڕێکخراو. بە دڵنیایی پێشنیار دەکەم.",
+        reviewName1: "سەردانکەر",
+        reviewName2: "سەردانکەر",
+        reviewName3: "سەردانکەر",
+        faqTitle: "پرسیارە باوەکان",
+        faqDesc: "وەڵامی ئەو پرسیارانەی زۆربەی خەڵک پێش حجامە دەیانکەن.",
+        faq1Q: "ئایا پێویستە پێشتر حجز بکەم؟",
+        faq1A: "بەڵێ، باشترە لە واتساپ پێشتر کات وەربگریت بۆ ئەوەی چاوەڕوانی زۆر نەبێت.",
+        faq2Q: "حجامە چەند کاتێک دەخایەنێت؟",
+        faq2A: "کاتەکە بە جۆری خزمەتگوزاری و حالەتی کەسەکە دەگۆڕێت، بۆ زانیاری باشتر لە واتساپ پرسیار بکە.",
+        faq3Q: "ئایا هەموو کەس دەتوانێت حجامە بکات؟",
+        faq3A: "هەندێک کەس پێویستیان بە ڕاوێژ هەیە، بەتایبەتی ئەوانەی نەخۆشی تایبەت یان دەرمانی تایبەت بەکاردەهێنن.",
+        faq4Q: "دوای حجامە چی بکەم؟",
+        faq4A: "ڕێنمایی دوای حجامە وەربگرە، ئارام بە، و ئەگەر پرسیارت هەبوو لە واتساپ پەیوەندی بکە.",
+        locationTitle: "شوێنەکەمان",
+        locationText: "سەنتەری کەڵەشاخی باوکی یەحیا — دەتوانیت ڕاستەوخۆ لە نەخشەدا شوێنەکە ببینیت و ڕێگا بدۆزیتەوە.",
+        openMapBtn: "کردنەوەی Google Maps",
+        callCard: "پەیوەندی",
+        contactTitle: "حجز و پەیوەندی",
+        contactText: "بۆ حجزکردن یان پرسیار، ژمارەی واتساپ بەکاربهێنە. دەتوانیت ڕاستەوخۆ لە نەخشەش ڕێگا بدۆزیتەوە.",
+        sendBtn: "ناردن بۆ واتساپ",
+        footerTitle: "باوکی یەحیا | حجامە",
+        footerText: "ماڵپەڕێکی پیشەیی بۆ حجز، پەیوەندی و ناساندنی خزمەتگوزاری حجامە.",
+        name: "ناوت",
+        phone: "ژمارەی مۆبایل",
+        message: "نامە / کاتی گونجاوت",
+        option1: "حجامەی گشتی",
+        option2: "ڕاوێژ پێش حجامە",
+        option3: "پرسیار و زانیاری",
+        mobileCall: "پەیوەندی",
+        mobileMap: "نەخشە"
+      },
+
+      en: {
+        loaderTitle: "Bawki Yahya",
+        loaderText: "Clean and professional Hijama",
+        brand: "Bawki Yahya",
+        brandSub: "Professional, clean and trusted Hijama service",
+        navServices: "Services",
+        navProfile: "About",
+        navGallery: "Gallery",
+        navFaq: "FAQ",
+        navLocation: "Location",
+        navContact: "Contact",
+        bookNow: "Book Now",
+        badge: "✨ Clean, calm and professional Hijama",
+        heroTitle: "Body care with <span>trusted Hijama</span>",
+        heroText: "At Bawki Yahya, Hijama services are provided in a clean, organized and comfortable way. For more information or booking, contact us directly on WhatsApp.",
+        whatsappBtn: "Book on WhatsApp",
+        servicesBtn: "View Services",
+        locationBtn: "View Location",
+        profileName: "Ahmad Grawy",
+        profileText: "Hijama service provider focused on cleanliness, guidance and patient comfort.",
+        statPosts: "Posts",
+        statFollowers: "Followers",
+        trust1: "Cleanliness",
+        trust2: "WhatsApp booking",
+        trust3: "Clear location",
+        trust4: "Before & after guidance",
+        servicesTitle: "Services",
+        servicesDesc: "Clean, organized and suitable Hijama services for people who need professional care.",
+        s1Title: "General Hijama",
+        s1Text: "Hijama for relaxation and body wellness, with clean tools and guidance before starting.",
+        s2Title: "Before-Hijama Consultation",
+        s2Text: "Before the session, you can ask questions and understand what is suitable for you.",
+        s3Title: "Clean and Calm Place",
+        s3Text: "Attention to clean tools, organized space and a comfortable experience for every visit.",
+        note: "Note: This website provides general information. If you have a medical condition, consult a doctor before Hijama.",
+        practitionerTitle: "About Ahmad Grawy",
+        practitionerText: "Ahmad Grawy provides Hijama services with attention to cleanliness, guidance, comfort and visitor trust. The goal is to help every visitor understand what is suitable before Hijama and receive helpful guidance afterward.",
+        profilePoint1: "✅ Calm and respectful treatment for every visitor.",
+        profilePoint2: "✅ Attention to cleanliness and preparation of the place.",
+        profilePoint3: "✅ Direct WhatsApp contact for booking and questions.",
+        profilePoint4: "✅ Easy-to-find location on Google Maps.",
+        processTitle: "Before, During, After Hijama",
+        processDesc: "Three simple steps to make your visit organized, calm and clear.",
+        step1Title: "Before Hijama",
+        step1Text: "Book your time, ask questions, and mention any medication or health condition beforehand.",
+        step2Title: "During Hijama",
+        step2Text: "The place and tools are prepared with cleanliness, and the experience is kept calm.",
+        step3Title: "After Hijama",
+        step3Text: "Receive after-care guidance and contact us directly on WhatsApp if you have questions.",
+        hoursTitle: "Working Hours",
+        hoursDesc: "It is better to book your time on WhatsApp before visiting.",
+        hours1Title: "Saturday - Thursday",
+        hours1Text: "10:00 AM - 9:00 PM",
+        hours2Title: "Friday",
+        hours2Text: "By booking / contact first",
+        hours3Title: "Booking",
+        hours3Text: "WhatsApp is the fastest and easiest way.",
+        prepareTitle: "How to Prepare?",
+        prepareText: "These are general tips to make your visit smoother and more organized.",
+        prep1: "✅ Avoid heavy food very close to the session time.",
+        prep2: "✅ Drink water and avoid dehydration.",
+        prep3: "✅ Mention any medication you use beforehand.",
+        prep4: "✅ If you feel unwell, ask before booking.",
+        priceTitle: "Price & Booking",
+        priceText: "The price depends on the case and service type. The best way is to ask directly on WhatsApp.",
+        price1: "💬 Price: depends on the case / ask on WhatsApp",
+        price2: "📅 Booking: through WhatsApp",
+        price3: "📍 Location: Bawki Yahya Hijama Center",
+        safetyTitle: "Who should ask before Hijama?",
+        safetyText: "If you have a special health condition, it is better to ask before Hijama or consult a doctor.",
+        safe1: "⚕️ If you use blood-thinning medication.",
+        safe2: "⚕️ If you have blood pressure issues or chronic illness.",
+        safe3: "⚕️ If you are pregnant or have a special health condition.",
+        safe4: "⚕️ If you previously had issues with Hijama or bleeding.",
+        safetyNote: "This section does not replace medical advice. It is only general awareness.",
+        galleryTitle: "Gallery & Atmosphere",
+        galleryDesc: "You can replace these images in your website folder: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg",
+        socialTitle: "Watch Videos",
+        socialDesc: "You can view the latest videos and posts on TikTok and Instagram.",
+        tiktokText: "Watch videos and information on the TikTok page.",
+        instagramText: "View posts, videos and updates on Instagram.",
+        openTikTok: "Open TikTok",
+        openInstagram: "Open Instagram",
+        reviewsTitle: "Reviews & Trust",
+        reviewsDesc: "You can replace this section later with real customer reviews.",
+        review1: "A clean place and very good treatment. Booking through WhatsApp is easy.",
+        review2: "The guidance before and after Hijama was clear, and the place was easy to find.",
+        review3: "A calm and organized experience. I definitely recommend it.",
+        reviewName1: "Visitor",
+        reviewName2: "Visitor",
+        reviewName3: "Visitor",
+        faqTitle: "Frequently Asked Questions",
+        faqDesc: "Answers to common questions people ask before Hijama.",
+        faq1Q: "Do I need to book before visiting?",
+        faq1A: "Yes, it is better to book through WhatsApp beforehand to avoid waiting.",
+        faq2Q: "How long does Hijama take?",
+        faq2A: "The time depends on the service type and the person’s case. Ask on WhatsApp for better information.",
+        faq3Q: "Can everyone do Hijama?",
+        faq3A: "Some people need consultation first, especially those with health conditions or special medication.",
+        faq4Q: "What should I do after Hijama?",
+        faq4A: "Follow the after-care guidance, rest, and contact us on WhatsApp if you have questions.",
+        locationTitle: "Our Location",
+        locationText: "Bawki Yahya Hijama Center — you can view the exact place on the map and get directions easily.",
+        openMapBtn: "Open Google Maps",
+        callCard: "Call",
+        contactTitle: "Booking & Contact",
+        contactText: "For booking or questions, use the WhatsApp number. You can also view the location directly on the map.",
+        sendBtn: "Send to WhatsApp",
+        footerTitle: "Bawki Yahya | Hijama",
+        footerText: "A professional website for booking, contact and presenting Hijama services.",
+        name: "Your name",
+        phone: "Phone number",
+        message: "Message / preferred time",
+        option1: "General Hijama",
+        option2: "Before-Hijama Consultation",
+        option3: "Questions and information",
+        mobileCall: "Call",
+        mobileMap: "Map"
+      },
+
+      ar: {
+        loaderTitle: "باوكي يحيى",
+        loaderText: "حجامة نظيفة واحترافية",
+        brand: "باوكي يحيى",
+        brandSub: "حجامة احترافية ونظيفة وموثوقة",
+        navServices: "الخدمات",
+        navProfile: "حول",
+        navGallery: "الصور",
+        navFaq: "الأسئلة",
+        navLocation: "الموقع",
+        navContact: "تواصل",
+        bookNow: "احجز الآن",
+        badge: "✨ حجامة نظيفة وهادئة واحترافية",
+        heroTitle: "العناية بالجسم عبر <span>حجامة موثوقة</span>",
+        heroText: "في باوكي يحيى، يتم تقديم خدمة الحجامة بطريقة نظيفة ومنظمة ومريحة. للمزيد من المعلومات أو الحجز، تواصل مباشرة عبر واتساب.",
+        whatsappBtn: "احجز عبر واتساب",
+        servicesBtn: "عرض الخدمات",
+        locationBtn: "عرض الموقع",
+        profileName: "Ahmad Grawy",
+        profileText: "مقدم خدمة الحجامة مع اهتمام بالنظافة والإرشاد وراحة الزائر.",
+        statPosts: "منشورات",
+        statFollowers: "متابعون",
+        trust1: "نظافة",
+        trust2: "حجز عبر واتساب",
+        trust3: "موقع واضح",
+        trust4: "إرشاد قبل وبعد الحجامة",
+        servicesTitle: "الخدمات",
+        servicesDesc: "خدمات حجامة نظيفة ومنظمة ومناسبة لمن يحتاج إلى عناية احترافية.",
+        s1Title: "حجامة عامة",
+        s1Text: "حجامة للاسترخاء والعناية بالجسم، مع أدوات نظيفة وإرشاد قبل البدء.",
+        s2Title: "استشارة قبل الحجامة",
+        s2Text: "قبل الجلسة يمكنك طرح الأسئلة ومعرفة ما يناسبك.",
+        s3Title: "مكان نظيف وهادئ",
+        s3Text: "اهتمام بالأدوات النظيفة والمكان المنظم وتجربة مريحة لكل زيارة.",
+        note: "ملاحظة: هذا الموقع يقدم معلومات عامة. إذا كانت لديك حالة صحية خاصة، استشر الطبيب قبل الحجامة.",
+        practitionerTitle: "حول Ahmad Grawy",
+        practitionerText: "يقدم Ahmad Grawy خدمة الحجامة مع الاهتمام بالنظافة والإرشاد والراحة والثقة. الهدف أن يفهم كل زائر ما يناسبه قبل الحجامة ويحصل على الإرشاد المناسب بعدها.",
+        profilePoint1: "✅ تعامل هادئ ومحترم مع كل زائر.",
+        profilePoint2: "✅ اهتمام بالنظافة وتحضير المكان.",
+        profilePoint3: "✅ تواصل مباشر عبر واتساب للحجز والأسئلة.",
+        profilePoint4: "✅ موقع سهل الوصول عبر Google Maps.",
+        processTitle: "قبل، أثناء، بعد الحجامة",
+        processDesc: "ثلاث خطوات بسيطة لجعل زيارتك منظمة وهادئة وواضحة.",
+        step1Title: "قبل الحجامة",
+        step1Text: "احجز موعدك، اسأل أسئلتك، واذكر أي دواء أو حالة صحية مسبقاً.",
+        step2Title: "أثناء الحجامة",
+        step2Text: "يتم تجهيز المكان والأدوات بنظافة، مع الحفاظ على تجربة هادئة.",
+        step3Title: "بعد الحجامة",
+        step3Text: "احصل على إرشادات ما بعد الحجامة وتواصل عبر واتساب إذا كانت لديك أسئلة.",
+        hoursTitle: "أوقات العمل",
+        hoursDesc: "يفضل حجز الموعد عبر واتساب قبل الزيارة.",
+        hours1Title: "السبت - الخميس",
+        hours1Text: "10:00 صباحاً - 9:00 مساءً",
+        hours2Title: "الجمعة",
+        hours2Text: "حسب الحجز / تواصل مسبقاً",
+        hours3Title: "الحجز",
+        hours3Text: "واتساب هو الأسرع والأسهل.",
+        prepareTitle: "كيف تستعد؟",
+        prepareText: "هذه إرشادات عامة لتكون زيارتك أسهل وأكثر تنظيماً.",
+        prep1: "✅ تجنب الطعام الثقيل قريباً جداً من وقت الجلسة.",
+        prep2: "✅ اشرب الماء وتجنب الجفاف.",
+        prep3: "✅ اذكر أي دواء تستخدمه مسبقاً.",
+        prep4: "✅ إذا شعرت بتعب، اسأل قبل الحجز.",
+        priceTitle: "السعر والحجز",
+        priceText: "السعر يعتمد على الحالة ونوع الخدمة. أفضل طريقة هي السؤال مباشرة عبر واتساب.",
+        price1: "💬 السعر: حسب الحالة / اسأل عبر واتساب",
+        price2: "📅 الحجز: عبر واتساب",
+        price3: "📍 الموقع: مركز باوكي يحيى للحجامة",
+        safetyTitle: "من يجب أن يسأل قبل الحجامة؟",
+        safetyText: "إذا كانت لديك حالة صحية خاصة، الأفضل أن تسأل قبل الحجامة أو تستشير الطبيب.",
+        safe1: "⚕️ إذا كنت تستخدم أدوية مميعة للدم.",
+        safe2: "⚕️ إذا لديك مشاكل ضغط الدم أو مرض مزمن.",
+        safe3: "⚕️ إذا كنتِ حاملاً أو لديك حالة صحية خاصة.",
+        safe4: "⚕️ إذا حدثت لك سابقاً مشكلة مع الحجامة أو النزيف.",
+        safetyNote: "هذا القسم لا يغني عن الاستشارة الطبية، وهو للتوعية العامة فقط.",
+        galleryTitle: "الصور والأجواء",
+        galleryDesc: "يمكنك استبدال هذه الصور داخل مجلد الموقع: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg",
+        socialTitle: "مشاهدة الفيديوهات",
+        socialDesc: "يمكنك مشاهدة أحدث الفيديوهات والمنشورات على TikTok و Instagram.",
+        tiktokText: "شاهد الفيديوهات والمعلومات على صفحة TikTok.",
+        instagramText: "شاهد المنشورات والفيديوهات والتحديثات على Instagram.",
+        openTikTok: "فتح TikTok",
+        openInstagram: "فتح Instagram",
+        reviewsTitle: "التقييمات والثقة",
+        reviewsDesc: "يمكنك لاحقاً استبدال هذا القسم بتقييمات حقيقية من العملاء.",
+        review1: "مكان نظيف وتعامل جيد جداً. الحجز عبر واتساب سهل.",
+        review2: "الإرشادات قبل وبعد الحجامة واضحة، والمكان سهل الوصول.",
+        review3: "تجربة هادئة ومنظمة. أنصح به بالتأكيد.",
+        reviewName1: "زائر",
+        reviewName2: "زائر",
+        reviewName3: "زائر",
+        faqTitle: "الأسئلة الشائعة",
+        faqDesc: "إجابات على الأسئلة التي يسألها الناس قبل الحجامة.",
+        faq1Q: "هل يجب الحجز قبل الزيارة؟",
+        faq1A: "نعم، الأفضل الحجز عبر واتساب مسبقاً لتجنب الانتظار.",
+        faq2Q: "كم تستغرق الحجامة؟",
+        faq2A: "الوقت يعتمد على نوع الخدمة وحالة الشخص. اسأل عبر واتساب لمعلومات أدق.",
+        faq3Q: "هل يمكن للجميع عمل الحجامة؟",
+        faq3A: "بعض الأشخاص يحتاجون إلى استشارة أولاً، خاصة من لديهم حالات صحية أو أدوية خاصة.",
+        faq4Q: "ماذا أفعل بعد الحجامة؟",
+        faq4A: "اتبع إرشادات ما بعد الحجامة، ارتح، وتواصل عبر واتساب إذا لديك أسئلة.",
+        locationTitle: "موقعنا",
+        locationText: "مركز باوكي يحيى للحجامة — يمكنك رؤية المكان مباشرة على الخريطة والحصول على الاتجاهات بسهولة.",
+        openMapBtn: "فتح Google Maps",
+        callCard: "اتصال",
+        contactTitle: "الحجز والتواصل",
+        contactText: "للحجز أو السؤال، استخدم رقم واتساب. يمكنك أيضاً رؤية الموقع مباشرة على الخريطة.",
+        sendBtn: "إرسال إلى واتساب",
+        footerTitle: "باوكي يحيى | حجامة",
+        footerText: "موقع احترافي للحجز والتواصل والتعريف بخدمات الحجامة.",
+        name: "اسمك",
+        phone: "رقم الهاتف",
+        message: "رسالة / الوقت المناسب",
+        option1: "حجامة عامة",
+        option2: "استشارة قبل الحجامة",
+        option3: "أسئلة ومعلومات",
+        mobileCall: "اتصال",
+        mobileMap: "الخريطة"
+      }
+    };
+
+    function setLang(lang) {
+      const selected = content[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if (selected[key]) el.innerHTML = selected[key];
+      });
+
+      document.querySelectorAll("[data-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-placeholder");
+        if (selected[key]) el.placeholder = selected[key];
+      });
+
+      localStorage.setItem("siteLang", lang);
+      updateSocialStats();
+    }
+
+    function sendBooking(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const message = document.getElementById("message").value.trim();
+
+      const text =
+        `سڵاو، دەمەوێت حجز بکەم.%0A%0A` +
+        `ناو: ${encodeURIComponent(name)}%0A` +
+        `ژمارە: ${encodeURIComponent(phone)}%0A` +
+        `خزمەتگوزاری: ${encodeURIComponent(service)}%0A` +
+        `ڕۆژ: ${encodeURIComponent(date || "دیاری نەکراو")}%0A` +
+        `کات: ${encodeURIComponent(time || "دیاری نەکراو")}%0A` +
+        `نامە: ${encodeURIComponent(message || "هیچ")}`;
+
+      window.open(`https://wa.me/9647518841868?text=${text}`, "_blank");
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loader").classList.add("hide");
+      }, 650);
+    });
+
+    setLang(localStorage.getItem("siteLang") || "ku");
+    updateSocialStats();
+  </script>
+</body>
+</html>
